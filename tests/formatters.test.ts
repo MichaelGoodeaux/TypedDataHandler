@@ -9,19 +9,27 @@ const {
     expect(formatNumber(42.12345).toString()).toBe('42.12');
     });
 
-  //formatDate is currently broken for some reason and keeps adding a day onto the formatted date. Removing functionality until bug is fixed
+  describe('formatDate', () => {
+    it('should format a date to the default format', () => {
+      const date = new Date('2023-07-24');
+      expect(formatDate(date)).toBe('2023-07-24');
+    });
   
-  // describe('formatDate', () => {
-  //   it('should format a date to the default format', () => {
-  //     const date = new Date('2023-07-24');
-  //     expect(formatDate(date)).toBe('2023-07-24');
-  //   });
+    it('should format a date to a custom format', () => {
+      const date = new Date('2023-07-24');
+      expect(formatDate(date, 'MM/dd/yyyy')).toBe('07/24/2023');
+    });
   
-  //   it('should format a date to a custom format', () => {
-  //     const date = new Date('2023-07-24');
-  //     expect(formatDate(date, 'MM/dd/yyyy')).toBe('07/24/2023');
-  //   });
-  // });
+    it('should use the UTC day by default', () => {
+      expect(formatDate(new Date('2023-12-31T23:59:59Z'))).toBe('2023-12-31');
+      expect(formatDate(new Date('2024-01-01T00:00:00Z'))).toBe('2024-01-01');
+    });
+  
+    it('should use the local day when asked to', () => {
+      expect(formatDate(new Date(2023, 6, 24, 0, 0), 'yyyy-MM-dd', 'local')).toBe('2023-07-24');
+      expect(formatDate(new Date(2023, 6, 24, 23, 59), 'yyyy-MM-dd', 'local')).toBe('2023-07-24');
+    });
+  });
   
   describe('serializeData', () => {
     it('should serialize an object to a JSON string', () => {
