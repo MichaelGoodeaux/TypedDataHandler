@@ -37,7 +37,8 @@ if (isEmail(email)) {
 }
 
 const date = new Date();
-const formattedDate = formatDate(date, 'yyyy-MM-dd');
+// Dates are formatted in UTC unless you pass 'local'
+const formattedDate = formatDate(date, 'yyyy-MM-dd', 'local');
 console.log(`Formatted date: ${formattedDate}`);
 
 const numberString = '42';
